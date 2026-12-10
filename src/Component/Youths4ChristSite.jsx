@@ -25,11 +25,11 @@ const CHURCH = {
 };
 
 const EVENTS = [
-  { id: "e1", day: "13", month: "Dec", title: "Sunday Service", time: "9:00 AM", place: "Main Sanctuary & YouTube Live", tag: "Service" },
-  { id: "e2", day: "13", month: "Dec", title: "Sit Down Session + Movie Afternoon", time: "2:00 PM", place: "Main Sanctuary", tag: "Fellowship" },
+  { id: "e1", day: "13", month: "Dec", title: "Sunday Service", time: "9:00 AM", place: "Overcomers Christian Mission & YouTube Live", tag: "Service" },
+  { id: "e2", day: "13", month: "Dec", title: "Sit Down Session + Movie Afternoon", time: "2:00 PM", place: "Overcomers Christian Mission", tag: "Fellowship" },
   { id: "e3", day: "19", month: "Dec", title: "The Youth Dinner", time: "5:30 PM", place: "Overcomers Christian Mission", tag: "An Evening of Grace" },
   { id: "e4", day: "20", month: "Dec", title: "Worship + Prayer + Fellowship", time: "6:00 PM", place: "Overcomers Christian Mission", tag: "Youth Gathering" },
-  { id: "e5", day: "27", month: "Dec", title: "Snacks Afternoon", time: "2:00 PM", place: "Main Sanctuary", tag: "Picnic" },
+  { id: "e5", day: "27", month: "Dec", title: "Snacks Afternoon", time: "2:00 PM", place: "Overcomers Christian Mission", tag: "Picnic" },
 ];
 
 const SERMONS = [
