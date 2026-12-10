@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/youths4christ/', // Added for GitHub Pages deployment
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })
