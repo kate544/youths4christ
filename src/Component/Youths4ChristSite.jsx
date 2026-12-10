@@ -5,6 +5,8 @@ import "./Youths4ChristSite.css";
 // Keep false until a backend handles M-Pesa / card payments.
 const PAYMENTS_READY = false;
 const BASE = import.meta.env.BASE_URL;
+// true = the church's original logo in the navbar, false = the new design
+const USE_ORIGINAL_LOGO = true;
 
 const SLIDES = [
   { src: `${BASE}images/hero-community.webp`, alt: "Young people from Youths 4 Christ smiling together", label: "Community" },
@@ -31,7 +33,7 @@ const EVENTS = [
 ];
 
 const SERMONS = [
-  { id: 1, title: "Sunday Service", speaker: "Youths 4 Christ", date: "Full service", topic: "Service", videoId: "-JhJsN8zXAU" },
+  { id: 1, title: "Sunday Service", speaker: "Youths 4 Christ", date: "Worship Afternoon", topic: "Service", videoId: "-JhJsN8zXAU" },
   { id: 2, title: "Sunday Service Replay", speaker: "Youths 4 Christ", date: "Full service", topic: "Faith", videoId: "gQiAvM9ERyM", start: 10818 },
   { id: 3, title: "Youth Service", speaker: "Youths 4 Christ", date: "Full service", topic: "Purpose", videoId: "zc_CBGT7Tuk" },
   { id: 4, title: "Sunday Service", speaker: "Youths 4 Christ", date: "Full service", topic: "Faith", videoId: "TAFFVF6fDSY" },
@@ -55,6 +57,17 @@ const GIVE_TYPES = {
 };
 
 const kes = (n) => "KES " + n.toLocaleString("en-KE");
+
+function Logo() {
+  return (
+    <>
+      <img src={`${BASE}images/logo-mark.svg`} alt="" width="48" height="48" />
+      <span className="word">
+        Youths <b>4</b> Christ
+      </span>
+    </>
+  );
+}
 
 export default function Youths4ChristSite() {
   const [topic, setTopic] = useState("All");
@@ -101,7 +114,13 @@ export default function Youths4ChristSite() {
     <div className="y4c">
       <nav>
         <div className="wrap">
-          <a className="brand" href="#top">Youths 4 Christ</a>
+          <a className="brand" href="#top">
+            {USE_ORIGINAL_LOGO ? (
+              <img className="original" src={`${BASE}images/logo-original.png`} alt="Youths 4 Christ" />
+            ) : (
+              <Logo />
+            )}
+          </a>
           <div id="menu" className={"links" + (menu ? " open" : "")}>
             {["watch", "events", "give", "shop"].map((id) => (
               <a key={id} className="l" href={`#${id}`} onClick={() => setMenu(false)}>
@@ -286,7 +305,10 @@ export default function Youths4ChristSite() {
 
       <footer>
         <div className="wrap">
-          <div><strong style={{ color: "#fff" }}>Youths 4 Christ</strong><br />{CHURCH.email}</div>
+          <div>
+            <a className="brand" href="#top"><Logo /></a>
+            <br />{CHURCH.email}
+          </div>
           <div>
             <a href={CHURCH.youtube} target="_blank" rel="noreferrer">YouTube</a>
             <a href={CHURCH.instagram} target="_blank" rel="noreferrer">Instagram</a>

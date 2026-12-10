@@ -17,6 +17,8 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
+  min-height: 100svh;
+  text-align: left;
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
