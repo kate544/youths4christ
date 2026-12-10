@@ -554,3 +554,16 @@ footer a{color:var(--gold);margin-right:18px;font-weight:600}
  .ev .btn{grid-column:1/-1;justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){.slide,.slide img{transition:none}}
+
+/* small phones: keep logo, cart and menu on one line */
+@media(max-width:420px){
+ nav .wrap{gap:6px;padding:0 12px}
+ .brand{font-size:15px;gap:4px}
+ nav .brand img[width]{width:30px;height:30px}
+ nav .brand .original{height:44px}
+ nav .btn.sm,nav .tab{padding:6px 8px;font-size:14px}
+ .cartb b{margin-left:4px}
+}
+
+/* keep the hero heading readable over the photos */
+.y4c .hero h1{color:#fff}
