@@ -9,7 +9,7 @@ const BASE = import.meta.env.BASE_URL;
 const USE_ORIGINAL_LOGO = true;
 
 const SLIDES = [
-  { src: `${BASE}images/hero-community.webp`, alt: "Young people from Youths 4 Christ smiling together", label: "Community" },
+  { src: `${BASE}images/hero-community.webp`, alt: "Young people from Youths 4 Christ smiling together", label: "Community", group: true },
   { src: `${BASE}images/hero-word.png`, alt: "An open Bible with three wooden crosses behind it", label: "The Word" },
   { src: `${BASE}images/hero-worship.png`, alt: "A worshipper with raised hands facing a lit stage and cross", label: "Worship" },
 ];
@@ -144,7 +144,7 @@ export default function Youths4ChristSite() {
         onBlur={() => setPaused(false)}
       >
         {SLIDES.map((s, i) => (
-          <div key={s.src} className={"slide" + (i === slide ? " on" : "")} aria-hidden={i !== slide}>
+          <div key={s.src} className={"slide" + (s.group ? " group" : "") + (i === slide ? " on" : "")} aria-hidden={i !== slide}>
             <img src={s.src} alt={s.alt} />
           </div>
         ))}

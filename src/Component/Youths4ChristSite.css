@@ -567,3 +567,15 @@ footer a{color:var(--gold);margin-right:18px;font-weight:600}
 
 /* keep the hero heading readable over the photos */
 .y4c .hero h1{color:#fff}
+/* group photo: show every face, with no tint or zoom */
+.slide.group img,.slide.group.on img{position:absolute;top:0;right:0;width:52%;object-fit:contain;transform:none}
+.hero:has(.slide.group.on) .scrim{opacity:0}
+@media(min-width:1001px){.y4c .hero h1{font-size:clamp(56px,5.5vw,80px)}}
+/* phones and tablets: photo on top, text underneath */
+@media(max-width:1000px){
+ .hero{display:block;min-height:0}
+ .slide{bottom:auto;height:82vw}
+ .slide.group img,.slide.group.on img{width:100%}
+ .scrim{display:none}
+ .hero .wrap{padding-top:calc(82vw + 24px)}
+}
