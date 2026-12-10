@@ -2,17 +2,21 @@ import { useState, useEffect, useMemo } from "react";
 import "./Youths4ChristSite.css";
 
 /* ---------- EDIT THESE ---------- */
+// Keep false until a backend handles M-Pesa / card payments.
+const PAYMENTS_READY = false;
+const BASE = import.meta.env.BASE_URL;
+
 const SLIDES = [
-  { src: "/images/hero-community.png", alt: "Young people from Youths 4 Christ smiling together", label: "Community" },
-  { src: "/images/hero-word.png", alt: "An open Bible with three wooden crosses behind it", label: "The Word" },
-  { src: "/images/hero-worship.png", alt: "A worshipper with raised hands facing a lit stage and cross", label: "Worship" },
+  { src: `${BASE}images/hero-community.webp`, alt: "Young people from Youths 4 Christ smiling together", label: "Community" },
+  { src: `${BASE}images/hero-word.png`, alt: "An open Bible with three wooden crosses behind it", label: "The Word" },
+  { src: `${BASE}images/hero-worship.png`, alt: "A worshipper with raised hands facing a lit stage and cross", label: "Worship" },
 ];
 
 const CHURCH = {
   youtube: "https://www.youtube.com/@youthsforchrist_OGM",
   instagram: "https://instagram.com/YOUR_HANDLE",
   tiktok: "https://tiktok.com/@YOUR_HANDLE",
-  liveChannelId: "", // YouTube channel ID (starts with UC) turns on the live embed
+  liveChannelId: "UCZf2tiJNmd8irEYP9fWdZmA", // YouTube channel ID (starts with UC) turns on the live embed
   mpesaPaybill: "000000",
   email: "hello@youths4christ.org",
   serviceTime: "Sundays at 9:00 AM",
@@ -27,8 +31,8 @@ const EVENTS = [
 ];
 
 const SERMONS = [
-  { id: 1, title: "Sunday Service (3 weeks ago)", speaker: "Youths 4 Christ", date: "Live replay", topic: "Service", videoId: "-JhJsN8zXAU", live: true },
-  { id: 2, title: "Sunday Service Replay", speaker: "Youths 4 Christ", date: "Full service", topic: "Faith", videoId: "gQiAvM9ERyM?start=10818"},
+  { id: 1, title: "Sunday Service", speaker: "Youths 4 Christ", date: "Full service", topic: "Service", videoId: "-JhJsN8zXAU" },
+  { id: 2, title: "Sunday Service Replay", speaker: "Youths 4 Christ", date: "Full service", topic: "Faith", videoId: "gQiAvM9ERyM", start: 10818 },
   { id: 3, title: "Youth Service", speaker: "Youths 4 Christ", date: "Full service", topic: "Purpose", videoId: "zc_CBGT7Tuk" },
   { id: 4, title: "Sunday Service", speaker: "Youths 4 Christ", date: "Full service", topic: "Faith", videoId: "TAFFVF6fDSY" },
   { id: 5, title: "Youth Gathering", speaker: "Youths 4 Christ", date: "Full service", topic: "Prayer", videoId: "W6iS-qEw58w" },
@@ -60,7 +64,7 @@ export default function Youths4ChristSite() {
   const [amount, setAmount] = useState(1000);
   const [method, setMethod] = useState("M-Pesa");
   const [phone, setPhone] = useState("");
-  const [done, setDone] = useState("");
+  const [menu, setMenu] = useState(false);
   const [cart, setCart] = useState({});
   const [open, setOpen] = useState(false);
   const [slide, setSlide] = useState(0);
@@ -82,28 +86,33 @@ export default function Youths4ChristSite() {
 
   const give = (e) => {
     e.preventDefault();
-    // TODO: call your backend here (M-Pesa Daraja STK push, Paystack, Flutterwave, IntaSend...)
-    setDone(`Thank you! We're sending a ${method} prompt for ${kes(amount)} (${type}).`);
+    if (!PAYMENTS_READY) return;
+    // TODO: POST { phone, amount, type, method } to your backend (e.g. Daraja STK push).
+    // Show success only after the backend confirms the request.
   };
 
-  /* "Live" tab shows the 3-weeks-ago service replay; "Sermon replay" shows selected videos */
+  /* Live tab = the channel's current stream; Sermon replay = the chosen video */
   const embed =
     mode === "live"
-      ? SERMONS[0].videoId
-        ? `https://www.youtube.com/embed/${SERMONS[0].videoId}`
-        : CHURCH.liveChannelId && `https://www.youtube.com/embed/live_stream?channel=${CHURCH.liveChannelId}`
-      : current.videoId && `https://www.youtube.com/embed/${current.videoId}?start=0`;
+      ? `https://www.youtube.com/embed/live_stream?channel=${CHURCH.liveChannelId}`
+      : `https://www.youtube.com/embed/${current.videoId}?start=${current.start || 0}`;
 
   return (
     <div className="y4c">
       <nav>
         <div className="wrap">
           <a className="brand" href="#top">Youths 4 Christ</a>
-          <a className="l" href="#watch">Watch</a>
-          <a className="l" href="#events">Events</a>
-          <a className="l" href="#give">Give</a>
-          <a className="l" href="#shop">Shop</a>
+          <div id="menu" className={"links" + (menu ? " open" : "")}>
+            {["watch", "events", "give", "shop"].map((id) => (
+              <a key={id} className="l" href={`#${id}`} onClick={() => setMenu(false)}>
+                {id[0].toUpperCase() + id.slice(1)}
+              </a>
+            ))}
+          </div>
           <button className="btn alt sm cartb" onClick={() => setOpen(true)}>Cart<b>{count}</b></button>
+          <button className="tab menub" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
+            {menu ? "Close" : "Menu"}
+          </button>
         </div>
       </nav>
 
@@ -153,19 +162,14 @@ export default function Youths4ChristSite() {
           <div className="watch">
             <div>
               <div className="player">
-                {embed ? (
-                  <iframe src={embed} title="Youths 4 Christ player" allowFullScreen />
-                ) : (
-                  <div>
-                    {mode === "live" && <div className="live"><i /> Live stream</div>}
-                    <h3>{mode === "live" ? "Sunday service" : current.title}</h3>
-                    <p className="note" style={{ color: "#d8d3e6" }}>
-                      Add your {mode === "live" ? "liveChannelId" : "videoId"} to play here, or{" "}
-                      <a style={{ color: "#FFC72C" }} href={CHURCH.youtube} target="_blank" rel="noreferrer">open YouTube</a>.
-                    </p>
-                  </div>
-                )}
+                <iframe key={embed} src={embed} title="Youths 4 Christ player" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
               </div>
+              {mode === "live" && (
+                <p className="note">
+                  Nothing playing? We may not be live yet.{" "}
+                  <a href={CHURCH.youtube} target="_blank" rel="noreferrer">Visit our YouTube channel</a>.
+                </p>
+              )}
               <div className="tabs" style={{ marginTop: 14 }}>
                 <button className="tab" aria-pressed={mode === "live"} onClick={() => setMode("live")}>Live</button>
                 <button className="tab" aria-pressed={mode === "sermon"} onClick={() => setMode("sermon")}>Sermon replay</button>
@@ -247,14 +251,15 @@ export default function Youths4ChristSite() {
               {method === "M-Pesa" ? (
                 <>
                   <label htmlFor="ph">M-Pesa phone number</label>
-                  <input id="ph" required placeholder="07XX XXX XXX" value={phone} onChange={(e) => setPhone(e.target.value)} />
-                  <p className="note">Prefer to pay manually? Paybill {CHURCH.mpesaPaybill}, account: {type}.</p>
+                  <input id="ph" required disabled={!PAYMENTS_READY} placeholder="07XX XXX XXX" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                  <p className="note">{PAYMENTS_READY ? `Prefer to pay manually? Paybill ${CHURCH.mpesaPaybill}, account: ${type}.` : "M-Pesa giving is coming soon."}</p>
                 </>
               ) : (
-                <p className="note">You'll enter card details on a secure checkout page.</p>
+                <p className="note">Card giving is coming soon.</p>
               )}
-              <button className="btn dark" style={{ marginTop: 16, width: "100%" }} disabled={!amount || amount < 10}>Give {kes(amount || 0)}</button>
-              {done && <div className="ok" role="status">{done}</div>}
+              <button className="btn dark" style={{ marginTop: 16, width: "100%" }} disabled={!PAYMENTS_READY || !amount || amount < 10}>
+                {PAYMENTS_READY ? `Give ${kes(amount || 0)}` : "Online giving coming soon"}
+              </button>
             </div>
           </form>
         </div>
@@ -308,7 +313,7 @@ export default function Youths4ChristSite() {
           {items.length > 0 && (
             <>
               <p style={{ fontWeight: 700, fontSize: 18 }}>Total: {kes(total)}</p>
-              <button className="btn dark" style={{ width: "100%" }} onClick={() => alert("Connect checkout (M-Pesa / card) here")}>Checkout</button>
+              <button className="btn dark" style={{ width: "100%" }} disabled>Checkout coming soon</button>
             </>
           )}
         </aside>
